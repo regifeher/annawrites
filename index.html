@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anna Writes | Szövegíró és tartalomkészítő</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --cream: #fbf6ee;
+      --paper: #fffaf3;
+      --ink: #27221f;
+      --muted: #776f67;
+      --accent: #b9825b;
+      --accent-dark: #8f5f3c;
+      --line: #eadfce;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(73, 50, 32, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 55px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(251, 246, 238, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(234, 223, 206, 0.8);
+      padding: 18px 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 10px 35px rgba(73, 50, 32, 0.08);
+    }
+
+    .brand-name {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-dot {
+      color: var(--accent);
+    }
+
+    .nav-link {
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: 18px;
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-dark);
+    }
+
+    .btn-main {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-weight: 700;
+      border: 1px solid var(--ink);
+      transition: 0.3s ease;
+    }
+
+    .btn-main:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-main {
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.55);
+      transition: 0.3s ease;
+    }
+
+    .btn-outline-main:hover {
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 90px;
+      position: relative;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(185, 130, 91, 0.16), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.9), transparent 35%),
+        var(--cream);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 6.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 28px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 590px;
+      margin-bottom: 34px;
+    }
+
+    .hero-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      min-height: 520px;
+      object-fit: cover;
+      border-radius: 26px;
+      filter: saturate(0.92) contrast(1.02);
+    }
+
+    .floating-note {
+      position: absolute;
+      left: -34px;
+      bottom: 55px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 45px rgba(73, 50, 32, 0.12);
+      max-width: 230px;
+    }
+
+    .floating-note i {
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .stats-box {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stat-item {
+      background: rgba(255, 250, 243, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    /* About */
+    .about-img-wrap {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-wrap img {
+      border-radius: 22px;
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 30px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+
+    .feature-list i {
+      color: var(--accent-dark);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Services */
+    .service-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px;
+      height: 100%;
+      transition: 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #efe2d1;
+      color: var(--accent-dark);
+      font-size: 1.5rem;
+      margin-bottom: 26px;
+    }
+
+    .service-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Portfolio */
+    .portfolio-card {
+      overflow: hidden;
+      border-radius: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      height: 100%;
+      transition: 0.3s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .portfolio-content {
+      padding: 28px;
+    }
+
+    .portfolio-tag {
+      display: inline-block;
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .portfolio-content p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Process */
+    .process-step {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-number {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Testimonial */
+    .quote-section {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 42px;
+      padding: 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-section::before {
+      content: '“';
+      position: absolute;
+      right: 40px;
+      top: -70px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18rem;
+      color: rgba(255, 255, 255, 0.06);
+      line-height: 1;
+    }
+
+    .quote-section p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.25rem;
+      max-width: 820px;
+    }
+
+    .quote-author {
+      color: #eadfce;
+      font-weight: 800;
+      margin-top: 26px;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 42px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-control {
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 0.25rem rgba(185, 130, 91, 0.16);
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .contact-info-item i {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #efe2d1;
+      color: var(--accent-dark);
+      flex-shrink: 0;
+    }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      margin-left: 8px;
+      transition: 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--ink);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: 0.7s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 991px) {
+      .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-img {
+        min-height: 420px;
+      }
+
+      .floating-note {
+        left: 20px;
+        bottom: 30px;
+      }
+
+      .section-padding {
+        padding: 75px 0;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .stats-box {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-section {
+        padding: 42px 28px;
+        border-radius: 30px;
+      }
+
+      .contact-card {
+        padding: 28px;
+      }
+
+      .about-img-wrap img {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand-name" href="#home">Anna Writes<span class="brand-dot">.</span></a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Menü megnyitása">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#about">Rólam</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Szolgáltatások</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Munkák</a></li>
+          <li class="nav-item"><a class="nav-link" href="#process">Folyamat</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-main" href="#contact">Kapcsolat</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 fade-up">
+          <span class="eyebrow"><i class="bi bi-feather"></i> Márkákból történeteket írok</span>
+          <h1>Szövegek, amelyek nem csak szépek, hanem működnek is.</h1>
+          <p>
+            Weboldal-szövegek, blogcikkek, kampányszövegek és márkahang kialakítása vállalkozóknak,
+            akik letisztultan, emberien és meggyőzően szeretnének kommunikálni.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contact" class="btn btn-main">Kérek ajánlatot</a>
+            <a href="#portfolio" class="btn btn-outline-main">Megnézem a munkákat</a>
+          </div>
+
+          <div class="stats-box">
+            <div class="stat-item">
+              <div class="stat-number counter" data-target="86">0</div>
+              <div class="stat-label">elkészült projekt</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number counter" data-target="42">0</div>
+              <div class="stat-label">visszatérő ügyfél</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number counter" data-target="7">0</div>
+              <div class="stat-label">év tapasztalat</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 fade-up">
+          <div class="hero-card">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80" alt="Jegyzetfüzet és íróasztal">
+            <div class="floating-note">
+              <i class="bi bi-journal-text"></i>
+              <strong class="d-block mt-2">Stratégiai szövegírás</strong>
+              <small class="text-muted">Hang, üzenet és ritmus egy helyen.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 fade-up">
+          <div class="about-img-wrap">
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80" alt="Laptop, kávé és jegyzetek egy íróasztalon">
+          </div>
+        </div>
+        <div class="col-lg-7 fade-up">
+          <span class="eyebrow"><i class="bi bi-person-heart"></i> Bemutatkozás</span>
+          <h2 class="section-title">Szia, Anna vagyok, szövegíró és tartalomstratéga.</h2>
+          <p class="text-muted">
+            Hiszek abban, hogy a jó szöveg egyszerre tiszta, karakteres és célorientált.
+            Nem sablonos mondatokat írok, hanem olyan kommunikációt, amely illeszkedik a márkádhoz,
+            megszólítja a közönségedet, és támogatja az üzleti céljaidat.
+          </p>
+
+          <ul class="feature-list">
+            <li><i class="bi bi-check2"></i><span>Átgondolt márkahang és következetes kommunikáció.</span></li>
+            <li><i class="bi bi-check2"></i><span>SEO-barát, mégis természetes weboldal- és blogszövegek.</span></li>
+            <li><i class="bi bi-check2"></i><span>Egyszerű, átlátható közös munka az első ötlettől a kész szövegig.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section-padding" id="services">
+    <div class="container">
+      <div class="text-center fade-up">
+        <h2 class="section-title">Miben tudok segíteni?</h2>
+        <p class="section-subtitle">
+          Legyen szó új weboldalról, kampányról vagy rendszeres tartalomról, olyan szöveget kapsz,
+          amely érthető, elegáns és célra tart.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-window-sidebar"></i></div>
+            <h3>Weboldal-szöveg</h3>
+            <p>Főoldal, rólam oldal, szolgáltatásoldalak és landing page szövegek világos szerkezettel.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-pencil-square"></i></div>
+            <h3>Blog és SEO cikk</h3>
+            <p>Keresőbarát, hasznos és olvasmányos cikkek, amelyek szakértői bizalmat építenek.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-megaphone"></i></div>
+            <h3>Kampányszöveg</h3>
+            <p>Hírlevelek, hirdetések és social posztok rövid, erős, cselekvésre ösztönző üzenetekkel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="section-padding" id="portfolio">
+    <div class="container">
+      <div class="text-center fade-up">
+        <h2 class="section-title">Válogatott munkák</h2>
+        <p class="section-subtitle">Néhány példa arra, hogyan lehet egy márka hangját egyszerűen és emlékezetesen megfogalmazni.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 fade-up">
+          <article class="portfolio-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Laptopon készülő weboldalszöveg">
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Weboldal</span>
+              <h3>Minimal márkaoldal</h3>
+              <p>Letisztult bemutatkozó szövegek egy kreatív szolgáltató számára.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <article class="portfolio-card">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Kreatív csapat tervezés közben">
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Kampány</span>
+              <h3>Termékbevezetés</h3>
+              <p>Hírlevél- és hirdetésszövegek egy új digitális termék indulásához.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <article class="portfolio-card">
+            <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=80" alt="Blogírás laptopon">
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Blog</span>
+              <h3>Szakértői cikksorozat</h3>
+              <p>SEO-alapú tartalmak egy tanácsadó vállalkozás organikus növekedéséhez.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section-padding" id="process">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5 fade-up">
+          <span class="eyebrow"><i class="bi bi-diagram-3"></i> Közös munka</span>
+          <h2 class="section-title">Egyszerű folyamat, átlátható lépésekkel.</h2>
+          <p class="text-muted">Nem kell kész briefel érkezned. Kérdésekkel, struktúrával és ötletekkel segítek pontosítani, mire van szükséged.</p>
+        </div>
+
+        <div class="col-lg-7 fade-up">
+          <div class="process-step">
+            <div class="process-number">01</div>
+            <div>
+              <h3>Rövid konzultáció</h3>
+              <p>Megnézzük a céljaidat, a közönségedet és azt, milyen hangon érdemes megszólalnod.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-number">02</div>
+            <div>
+              <h3>Vázlat és irány</h3>
+              <p>Elkészül a tartalmi szerkezet, a fő üzenetek és a szöveg hangulata.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-number">03</div>
+            <div>
+              <h3>Szövegírás és finomítás</h3>
+              <p>Megírom a végleges anyagot, majd visszajelzés alapján finomhangoljuk.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="pb-5">
+    <div class="container fade-up">
+      <div class="quote-section">
+        <h2 class="section-title text-white">„Anna pontosan azt a hangot találta meg, amit mi kerestünk.”</h2>
+        <p>
+          A közös munka gyors, inspiráló és nagyon gördülékeny volt. A weboldalunk szövege végre úgy szól,
+          ahogy mi beszélünk az ügyfeleinkkel: érthetően, magabiztosan és emberien.
+        </p>
+        <div class="quote-author">— Kovács Réka, brand designer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section-padding" id="contact">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5 fade-up">
+          <span class="eyebrow"><i class="bi bi-envelope-paper"></i> Kapcsolat</span>
+          <h2 class="section-title">Írjunk valami jót együtt.</h2>
+          <p class="text-muted mb-4">
+            Mesélj röviden a projektedről, és visszajelzek, milyen szöveges irány lenne a legjobb számodra.
+          </p>
+
+          <div class="contact-info-item">
+            <i class="bi bi-envelope"></i>
+            <span>hello@annawrites.hu</span>
+          </div>
+          <div class="contact-info-item">
+            <i class="bi bi-instagram"></i>
+            <span>@annawrites</span>
+          </div>
+          <div class="contact-info-item">
+            <i class="bi bi-clock"></i>
+            <span>Válaszidő: 1–2 munkanap</span>
+          </div>
+        </div>
+
+        <div class="col-lg-7 fade-up">
+          <div class="contact-card">
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Név</label>
+                  <input type="text" class="form-control" id="name" placeholder="A neved" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" placeholder="email@pelda.hu" required>
+                </div>
+                <div class="col-12">
+                  <label for="service" class="form-label">Miben kérsz segítséget?</label>
+                  <select class="form-control" id="service">
+                    <option>Weboldal-szöveg</option>
+                    <option>Blog / SEO cikk</option>
+                    <option>Kampányszöveg</option>
+                    <option>Még nem tudom pontosan</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="message" class="form-label">Üzenet</label>
+                  <textarea class="form-control" id="message" rows="5" placeholder="Írj pár mondatot a projektről..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-main w-100">Üzenet küldése</button>
+                </div>
+              </div>
+            </form>
+            <div id="formAlert" class="alert alert-success mt-4 d-none" role="alert">
+              Köszönöm! Ez egy demo űrlap, az üzenet jelenleg nem kerül elküldésre.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <p class="mb-0">© 2026 Anna Writes. Minden jog fenntartva.</p>
+        <div>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      // Navbar árnyék scrollozáskor
+      $(window).on('scroll', function () {
+        if ($(this).scrollTop() > 40) {
+          $('.navbar').addClass('scrolled');
+        } else {
+          $('.navbar').removeClass('scrolled');
+        }
+      });
+
+      // Mobilmenü zárása kattintás után
+      $('.nav-link, .navbar .btn').on('click', function () {
+        $('.navbar-collapse').collapse('hide');
+      });
+
+      // Finom fade-up animáció görgetéskor
+      function revealOnScroll() {
+        $('.fade-up').each(function () {
+          const elementTop = $(this).offset().top;
+          const windowBottom = $(window).scrollTop() + $(window).height() - 70;
+
+          if (windowBottom > elementTop) {
+            $(this).addClass('show');
+          }
+        });
+      }
+
+      revealOnScroll();
+      $(window).on('scroll resize', revealOnScroll);
+
+      // Számláló animáció
+      let countersStarted = false;
+
+      function startCounters() {
+        const statsTop = $('.stats-box').offset().top;
+        const windowBottom = $(window).scrollTop() + $(window).height();
+
+        if (!countersStarted && windowBottom > statsTop) {
+          countersStarted = true;
+
+          $('.counter').each(function () {
+            const $this = $(this);
+            const target = parseInt($this.data('target'));
+
+            $({ countNum: 0 }).animate(
+              { countNum: target },
+              {
+                duration: 1300,
+                easing: 'swing',
+                step: function () {
+                  $this.text(Math.floor(this.countNum));
+                },
+                complete: function () {
+                  $this.text(target + '+');
+                }
+              }
+            );
+          });
+        }
+      }
+
+      startCounters();
+      $(window).on('scroll', startCounters);
+
+      // Demo űrlap visszajelzés
+      $('#contactForm').on('submit', function (e) {
+        e.preventDefault();
+        $('#formAlert').removeClass('d-none').hide().fadeIn(300);
+        this.reset();
+      });
+    });
+  </script>
+</body>
+</html>
